@@ -428,20 +428,8 @@ public static class MushroomDoorSabotageMinigame_Begin
 public static class Console_CanUse
 {
     private const int HandlingId = 30013;
-    // Prefix patch of Console.CanUse to allow impostors to do tasks
-    public static void Prefix(Console __instance)
-    {
-        try
-        {
-            if (CheatToggles.impostorTasks)
-            {
-                __instance.AllowImpostor = true;
-            }
-            // Prefix patch of Console.CanUse to allow impostors to interact with task consoles
 
     // Postfix patch of Console.CanUse to allow any player to use any task console when in range
-    // Note: Console.CanUse has signature (GameData.PlayerInfo, out bool canUse, out bool couldUse).
-    // Harmony patches use 'ref' to modify 'out' parameters in Postfix methods.
     public static void Postfix(Console __instance, ref float __result, ref bool canUse, ref bool couldUse)
     {
         try
@@ -484,7 +472,7 @@ public static class IntroCutscene_CoBegin
             PlayerControl roleSwapTarget = null;
             foreach (var player in PlayerControl.AllPlayerControls)
             {
-                if (player.Data.RoleType != forcedRole) conti| v4.4.5 **[LATEST]** |  19.0.0     | [Download](https://github.com/The-HyperMenu-Team/HyperMenu/releases/tag/v4.4.5)          |nue;
+            if (player.Data.RoleType != forcedRole) continue;
                 roleSwapTarget = player;
                 break;
             }
