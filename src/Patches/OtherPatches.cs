@@ -438,9 +438,6 @@ public static class Console_CanUse
                 __instance.AllowImpostor = true;
             }
             // Prefix patch of Console.CanUse to allow impostors to interact with task consoles
-        }
-        catch (Exception ex) { ErrorReporter.Report(ex, HandlingId, "Console_CanUse.Prefix: allow impostor tasks"); }
-    }
 
     // Postfix patch of Console.CanUse to allow any player to use any task console when in range
     // Note: Console.CanUse has signature (GameData.PlayerInfo, out bool canUse, out bool couldUse).
